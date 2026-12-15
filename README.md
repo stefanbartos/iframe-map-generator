@@ -25,6 +25,7 @@ bun install
 - **Editor** (`src/index.html`, `src/editor/`): React with [shadcn/ui](https://ui.shadcn.com/) and Tailwind CSS. Click the map to add a point, fill in its title and description, drag markers to move them. Work is kept in `localStorage`. **Generate** shows a live preview and the embed code.
 - **Embed page** (`src/embed.html`, `src/embed/`): plain TypeScript and Leaflet, no React. This is the page inside the iframe.
 - **The points live in the link.** They are compressed into the URL fragment: `embed.html#m=…`. Browsers never send the fragment to a server, so both pages are static files and there is no database. Each point adds roughly 150–250 characters to the embed code.
+- **Language:** the embed's controls and messages are in English, Czech or Slovak. **Generate** picks the language and adds it to the link as `?lang=en|cs|sk`; links without it follow the viewer's browser language.
 - **Editing an existing map:** paste its link or embed code into **Edit existing map**, or open the editor with the map's fragment (`/#m=…`).
 
 Shared code (the point model, validation, URL encoding and map pin) is in `src/shared/`. shadcn/ui components are added with `bunx shadcn@latest add <component>` and live in `src/editor/components/ui/`; they are excluded from linting.

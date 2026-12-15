@@ -1,5 +1,7 @@
 import leaflet from 'leaflet';
 import type { DivIcon, LatLngTuple, Map as LeafletMap } from 'leaflet';
+import { DEFAULT_LANGUAGE, STRINGS } from './i18n';
+import type { EmbedStrings } from './i18n';
 
 /**
  * Marker pin drawn as inline SVG, so no image assets have to survive bundling.
@@ -28,8 +30,15 @@ const pinIcon = createPin('map-pin');
 const activePinIcon = createPin('map-pin map-pin--active');
 
 const TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
-const TILE_ATTRIBUTION =
-  '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+const OSM_LINK = '<a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
+
+/** The OpenStreetMap credit, translated; OSM's attribution guidelines allow that. */
+function tileAttribution(strings: EmbedStrings): string {
+  return strings.attribution(OSM_LINK);
+}
+
+/** The editor's credit, in English like the rest of the editor. */
+const TILE_ATTRIBUTION = tileAttribution(STRINGS[DEFAULT_LANGUAGE]);
 const TILE_MAX_ZOOM = 19;
 
 /** Fits the view to the points, or shows the default view when there are none. */
@@ -46,4 +55,12 @@ function fitToPoints(
   map.fitBounds(bounds, { maxZoom: FIT_MAX_ZOOM, padding: [FIT_PADDING, FIT_PADDING] });
 }
 
-export { TILE_ATTRIBUTION, TILE_MAX_ZOOM, TILE_URL, activePinIcon, fitToPoints, pinIcon };
+export {
+  TILE_ATTRIBUTION,
+  TILE_MAX_ZOOM,
+  TILE_URL,
+  activePinIcon,
+  fitToPoints,
+  pinIcon,
+  tileAttribution,
+};

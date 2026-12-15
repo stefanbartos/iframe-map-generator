@@ -9,21 +9,19 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
-import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import { STRINGS, resolveLanguage } from '../shared/i18n';
 import type { MapPoint } from '../shared/points';
 import { encodePoints } from '../shared/share';
 import {
   DEFAULT_HEIGHT,
   LARGE_CODE_BYTES,
-  MAX_HEIGHT,
-  MIN_HEIGHT,
   buildEmbedCode,
   buildEmbedUrl,
-  clampHeight,
   formatSize,
 } from './embed-code';
+import { EmbedOptions } from './embed-options';
 
 interface GenerateDialogProps {
   open: boolean;
@@ -32,19 +30,20 @@ interface GenerateDialogProps {
 }
 
 function GenerateDialog({ open, onOpenChange, points }: GenerateDialogProps): React.JSX.Element {
-  const [embedUrl, setEmbedUrl] = useState<string | null>(null);
+  const [fragment, setFragment] = useState<string | null>(null);
   const [height, setHeight] = useState(DEFAULT_HEIGHT);
-  const heightId = useId();
+  // Defaults to the author's browser language; viewers then see the language chosen here.
+  const [language, setLanguage] = useState(() => resolveLanguage(navigator.languages));
   const codeId = useId();
 
   // The dialog is modal, so the points cannot change while it is open.
   useEffect(() => {
     let current = true;
     const generate = async (): Promise<void> => {
-      setEmbedUrl(null);
-      const fragment = await encodePoints(points);
+      setFragment(null);
+      const encoded = await encodePoints(points);
       if (current) {
-        setEmbedUrl(buildEmbedUrl(fragment));
+        setFragment(encoded);
       }
     };
     if (open) {
@@ -55,7 +54,11 @@ function GenerateDialog({ open, onOpenChange, points }: GenerateDialogProps): Re
     };
   }, [open, points]);
 
-  const code = embedUrl === null ? '' : buildEmbedCode(embedUrl, height);
+  const embedUrl = fragment === null ? null : buildEmbedUrl(fragment, language);
+  const code =
+    embedUrl === null
+      ? ''
+      : buildEmbedCode({ height, src: embedUrl, title: STRINGS[language].mapTitle });
   const codeBytes = new TextEncoder().encode(code).length;
 
   async function copyCode(): Promise<void> {
@@ -88,29 +91,12 @@ function GenerateDialog({ open, onOpenChange, points }: GenerateDialogProps): Re
               style={{ height: Math.min(height, 420) }}
             />
 
-            <div className="flex items-end gap-3">
-              <div className="grid gap-1.5">
-                <Label htmlFor={heightId}>Height (px)</Label>
-                <Input
-                  id={heightId}
-                  type="number"
-                  min={MIN_HEIGHT}
-                  max={MAX_HEIGHT}
-                  step={10}
-                  className="w-28"
-                  value={height}
-                  onChange={(event) => {
-                    const value = event.target.valueAsNumber;
-                    if (Number.isFinite(value)) {
-                      setHeight(clampHeight(value));
-                    }
-                  }}
-                />
-              </div>
-              <p className="text-muted-foreground pb-2 text-sm">
-                Width fills the page. The preview is capped at 420 px.
-              </p>
-            </div>
+            <EmbedOptions
+              height={height}
+              language={language}
+              onHeightChange={setHeight}
+              onLanguageChange={setLanguage}
+            />
 
             <div className="grid gap-1.5">
               <div className="flex items-baseline justify-between">

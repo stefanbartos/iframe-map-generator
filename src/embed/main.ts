@@ -5,7 +5,8 @@
 import leaflet from 'leaflet';
 import { DEFAULT_CENTER, DEFAULT_ZOOM } from '../shared/points';
 import type { MapPoint } from '../shared/points';
-import { TILE_ATTRIBUTION, TILE_MAX_ZOOM, TILE_URL, fitToPoints, pinIcon } from '../shared/pin';
+import { LANGUAGE_PARAM, STRINGS, resolveLanguage } from '../shared/i18n';
+import { TILE_MAX_ZOOM, TILE_URL, fitToPoints, pinIcon, tileAttribution } from '../shared/pin';
 import { decodePoints } from '../shared/share';
 
 /** Popup body built with textContent, so user text can never inject markup. */
@@ -30,16 +31,35 @@ function showMessage(container: HTMLElement, text: string): void {
   container.replaceWith(message);
 }
 
+// The author's choice from the editor, then the viewer's browser languages.
+const language = resolveLanguage([
+  new URLSearchParams(location.search).get(LANGUAGE_PARAM),
+  ...navigator.languages,
+]);
+const strings = STRINGS[language];
+document.documentElement.lang = language;
+document.title = strings.mapTitle;
+
 const container = document.querySelector<HTMLElement>('#map');
 const points = await decodePoints(location.hash);
 
 if (!container) {
   throw new Error('Missing #map element');
 } else if (points === null) {
-  showMessage(container, 'This map link is missing or damaged.');
+  showMessage(container, strings.damagedLink);
 } else {
-  const map = new leaflet.Map(container);
-  leaflet.tileLayer(TILE_URL, { attribution: TILE_ATTRIBUTION, maxZoom: TILE_MAX_ZOOM }).addTo(map);
+  const map = new leaflet.Map(container, { zoomControl: false });
+  leaflet.control.zoom({ zoomInTitle: strings.zoomIn, zoomOutTitle: strings.zoomOut }).addTo(map);
+  leaflet
+    .tileLayer(TILE_URL, { attribution: tileAttribution(strings), maxZoom: TILE_MAX_ZOOM })
+    .addTo(map);
+  // Leaflet hard-codes the English label of the popup's close button.
+  map.on('popupopen', (event) => {
+    event.popup
+      .getElement()
+      ?.querySelector('.leaflet-popup-close-button')
+      ?.setAttribute('aria-label', strings.closePopup);
+  });
   const markers = leaflet.layerGroup().addTo(map);
   const render = (current: readonly MapPoint[]): void => {
     markers.clearLayers();
