@@ -1,19 +1,13 @@
 {
-    "country": "CZ",
-    "markers": [
-        {
-            "position": [
-                49.196624,
-                16.607457
-            ],
-            "message": "Brno Worship"
-        },
-        {
-            "position": [
-                50.066254,
-                14.458722
-            ],
-            "message": "Toto je Praha"
-        }
-    ]
+  "country": "CZ",
+  "markers": [
+    {
+      "position": [49.196624, 16.607457],
+      "message": "Brno Worship"
+    },
+    {
+      "position": [50.066254, 14.458722],
+      "message": "Toto je Praha"
+    }
+  ]
 }

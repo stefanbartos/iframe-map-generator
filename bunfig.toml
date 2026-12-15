@@ -1,0 +1,9 @@
+[run]
+# Run package scripts and bins (e.g. tsc) with Bun even if their shebang says node
+bun = true
+
+[fmt]
+# Same style as before: 2 spaces, semicolons, trailing commas, LF (bun fmt defaults)
+printWidth = 100
+singleQuote = true
+ignorePatterns = ["bun.lock"]

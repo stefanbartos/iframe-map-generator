@@ -1,4 +1,4 @@
-import config from '../config.json';
+import config from '../config.json' with { type: 'json' };
 import { CZ_GEO_CENTER, OUTPUT_FILENAME_PATH } from './constants.js';
 import { writeOutput } from './utils.js';
 
@@ -8,7 +8,11 @@ function createIframe({
   markersScript,
   center = CZ_GEO_CENTER,
   zoom = 6,
-}: { markersScript: string; center?: [number, number]; zoom?: number }) {
+}: {
+  markersScript: string;
+  center?: [number, number];
+  zoom?: number;
+}) {
   return `
     <iframe srcdoc="
       <!DOCTYPE html>
