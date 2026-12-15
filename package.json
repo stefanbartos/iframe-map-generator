@@ -28,8 +28,8 @@
     "dev": "bun --watch src/index.ts",
     "typecheck": "tsc --noEmit",
     "lint": "oxlint && eslint .",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
     "check": "bun run format:check && bun run lint && bun run typecheck"
   },
   "dependencies": {
@@ -39,10 +39,9 @@
     "@eslint/js": "10.0.1",
     "@types/bun": "^1.4.5",
     "eslint": "10.17.0",
-    "eslint-config-prettier": "10.2.0",
     "eslint-plugin-oxlint": "1.98.0",
+    "oxfmt": "0.83.0",
     "oxlint": "1.98.0",
-    "prettier": "3.10.3",
     "typescript": "^5.6.3",
     "typescript-eslint": "8.76.0"
   }

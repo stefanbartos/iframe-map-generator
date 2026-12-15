@@ -30,10 +30,10 @@ The result is written to `dist/iframe.html`.
 
 ### Other scripts
 
-| Script              | Description                                         |
-| ------------------- | --------------------------------------------------- |
-| `bun run dev`       | Regenerate on every file change                     |
-| `bun run typecheck` | Type-check the sources with `tsc`                   |
-| `bun run lint`      | Lint with oxlint and ESLint                         |
-| `bun run format`    | Format with Prettier (`format:check` to only check) |
-| `bun run check`     | Format check, lint and type-check                   |
+| Script              | Description                                      |
+| ------------------- | ------------------------------------------------ |
+| `bun run dev`       | Regenerate on every file change                  |
+| `bun run typecheck` | Type-check the sources with `tsc`                |
+| `bun run lint`      | Lint with oxlint and ESLint                      |
+| `bun run format`    | Format with oxfmt (`format:check` to only check) |
+| `bun run check`     | Format check, lint and type-check                |
