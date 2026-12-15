@@ -7,3 +7,7 @@ bun = true
 printWidth = 100
 singleQuote = true
 ignorePatterns = ["bun.lock"]
+
+[serve.static]
+# Tailwind CSS for the dev server (scripts/build.ts passes the plugin to Bun.build)
+plugins = ["bun-plugin-tailwind"]
