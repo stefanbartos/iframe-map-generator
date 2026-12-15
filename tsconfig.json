@@ -1,18 +1,16 @@
 {
   "compilerOptions": {
-    "skipLibCheck": true,
-    "module": "NodeNext",
-    "esModuleInterop": true,
-    "allowSyntheticDefaultImports": true,
-    "target": "ES2016",
-    "noImplicitAny": true,
-    "moduleResolution": "NodeNext",
-    "noEmit": true,
-    "sourceMap": true,
+    "target": "ES2023",
+    "lib": ["ES2023"],
+    "module": "Preserve",
+    "moduleResolution": "bundler",
+    "moduleDetection": "force",
+    "verbatimModuleSyntax": true,
+    "resolveJsonModule": true,
     "types": ["bun"],
-    "outDir": "dist",
-    "baseUrl": ".",
-    "resolveJsonModule": true
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true
   },
   "include": ["src/**/*"]
 }
