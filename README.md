@@ -6,7 +6,7 @@ Generate an embeddable `<iframe>` with a Leaflet/OpenStreetMap map and markers f
 
 - [Bun](https://bun.sh/) 1.4.5 or later — package manager, script runner and TypeScript runtime
 
-Node.js is not required: `bunfig.toml` makes `bun run` execute all scripts and tools (e.g. `tsc`) with Bun, and holds the `bun fmt` settings.
+Node.js is not required: `bunfig.toml` makes `bun run` execute all scripts and tools with Bun, and holds the `bun fmt` settings.
 
 ```sh
 bun --version
@@ -33,7 +33,7 @@ The result is written to `dist/iframe.html`.
 | Script              | Description                                                    |
 | ------------------- | -------------------------------------------------------------- |
 | `bun run dev`       | Regenerate on every file change                                |
-| `bun run typecheck` | Type-check the sources with `tsc`                              |
+| `bun run typecheck` | Type-check with Bun's built-in checker (`bun check`)           |
 | `bun run lint`      | Lint with oxlint                                               |
 | `bun fmt`           | Format with Bun's built-in formatter (`--check` to only check) |
 | `bun run check`     | Format check, lint and type-check                              |
