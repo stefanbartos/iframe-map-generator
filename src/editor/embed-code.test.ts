@@ -10,16 +10,26 @@ import {
 } from './embed-code';
 
 describe('buildEmbedCode', () => {
-  test('builds an iframe with the source and height', () => {
-    const code = buildEmbedCode('https://example.com/embed.html#m=abc', 450);
-    expect(code).toStartWith('<iframe src="https://example.com/embed.html#m=abc"');
+  test('builds an iframe with the source, title and height', () => {
+    const code = buildEmbedCode({
+      height: 450,
+      src: 'https://example.com/embed.html?lang=cs#m=abc',
+      title: 'Mapa',
+    });
+    expect(code).toStartWith('<iframe src="https://example.com/embed.html?lang=cs#m=abc"');
+    expect(code).toContain('title="Mapa"');
     expect(code).toContain('height="450"');
     expect(code).toEndWith('></iframe>');
   });
 
-  test('escapes & and " in the source', () => {
-    const code = buildEmbedCode('https://example.com/?a=1&b="x"', 300);
+  test('escapes & and " in the source and title', () => {
+    const code = buildEmbedCode({
+      height: 300,
+      src: 'https://example.com/?a=1&b="x"',
+      title: 'A & "B"',
+    });
     expect(code).toContain('src="https://example.com/?a=1&amp;b=&quot;x&quot;"');
+    expect(code).toContain('title="A &amp; &quot;B&quot;"');
   });
 });
 
@@ -68,9 +78,13 @@ describe('buildEmbedUrl', () => {
     }
   });
 
-  test('points to embed.html next to the editor with the fragment', () => {
-    expect(buildEmbedUrl('m=abc')).toBe(
-      'https://example.github.io/iframe-map-generator/embed.html#m=abc',
+  test('points to embed.html next to the editor with the language and fragment', () => {
+    expect(buildEmbedUrl('m=abc', 'cs')).toBe(
+      'https://example.github.io/iframe-map-generator/embed.html?lang=cs#m=abc',
     );
+  });
+
+  test("drops the editor's own query", () => {
+    expect(buildEmbedUrl('m=abc', 'en')).not.toContain('x=1');
   });
 });
