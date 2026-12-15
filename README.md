@@ -1,41 +1,36 @@
 # iframe-map-generator
 
-This a project for a generation map in iframe.
+Generate an embeddable `<iframe>` with a Leaflet/OpenStreetMap map and markers from a JSON config.
 
 ## Prerequisites
 
-This project requires NodeJS (version 20 or later) and NPM.
-[Node](http://nodejs.org/) and [NPM](https://npmjs.org/) are really easy to install.
-To make sure you have them available on your machine,
-try running the following command.
+- [Bun](https://bun.sh/) 1.4.5 or later — package manager, script runner and TypeScript runtime
+- [Node.js](https://nodejs.org/) 26 or later (see `.node-version`; a version manager such as [fnm](https://github.com/Schniz/fnm) is recommended)
 
 ```sh
-$ npm -v && node -v
-6.4.1
-v8.16.0
+bun --version && node --version
 ```
-
-**Recommendation**: Use node manager such as https://github.com/Schniz/fnm
-
-
 
 ## Installation
 
-**BEFORE YOU INSTALL:** please read the [prerequisites](#prerequisites)
-
-
-To install, run:
-
 ```sh
-$ npm install
+bun install
 ```
 
 ## Usage
 
-### Running the app
+Edit `config.json`, then generate the iframe:
 
 ```sh
-$ npm run start
+bun run start
 ```
 
+The result is written to `dist/iframe.html`.
 
+### Other scripts
+
+| Script              | Description                           |
+| ------------------- | ------------------------------------- |
+| `bun run dev`       | Regenerate on every file change       |
+| `bun run typecheck` | Type-check the sources with `tsc`     |
+| `bun run format`    | Check formatting with Biome           |

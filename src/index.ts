@@ -1,4 +1,4 @@
-import config from '../config.json';
+import config from '../config.json' with { type: 'json' };
 import { CZ_GEO_CENTER, OUTPUT_FILENAME_PATH } from './constants.js';
 import { writeOutput } from './utils.js';
 
