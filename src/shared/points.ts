@@ -15,8 +15,8 @@ interface SerializedMap {
 }
 
 const FORMAT_VERSION = 1;
-const TITLE_MAX_LENGTH = 100;
-const DESCRIPTION_MAX_LENGTH = 500;
+const TITLE_MAX_LENGTH = 50;
+const DESCRIPTION_MAX_LENGTH = 200;
 const MAX_POINTS = 500;
 const MAX_LATITUDE = 90;
 const MAX_LONGITUDE = 180;
