@@ -34,6 +34,6 @@ The result is written to `dist/iframe.html`.
 | ------------------- | -------------------------------------------------------------- |
 | `bun run dev`       | Regenerate on every file change                                |
 | `bun run typecheck` | Type-check the sources with `tsc`                              |
-| `bun run lint`      | Lint with oxlint and ESLint                                    |
+| `bun run lint`      | Lint with oxlint                                               |
 | `bun fmt`           | Format with Bun's built-in formatter (`--check` to only check) |
 | `bun run check`     | Format check, lint and type-check                              |

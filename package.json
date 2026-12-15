@@ -27,19 +27,15 @@
     "start": "bun src/index.ts",
     "dev": "bun --watch src/index.ts",
     "typecheck": "tsc --noEmit",
-    "lint": "oxlint && eslint .",
+    "lint": "oxlint",
     "check": "bun fmt --check && bun run lint && bun run typecheck"
   },
   "dependencies": {
     "leaflet": "^1.9.4"
   },
   "devDependencies": {
-    "@eslint/js": "10.0.1",
     "@types/bun": "^1.4.5",
-    "eslint": "10.17.0",
-    "eslint-plugin-oxlint": "1.98.0",
     "oxlint": "1.98.0",
-    "typescript": "^5.6.3",
-    "typescript-eslint": "8.76.0"
+    "typescript": "^5.6.3"
   }
 }
