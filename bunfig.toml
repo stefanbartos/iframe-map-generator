@@ -11,3 +11,7 @@ ignorePatterns = ["bun.lock"]
 [serve.static]
 # Tailwind CSS for the dev server (scripts/build.ts passes the plugin to Bun.build)
 plugins = ["bun-plugin-tailwind"]
+
+[install]
+# Supply-chain guard: only install package versions published at least 7 days ago
+minimumReleaseAge = 604800 # seconds
