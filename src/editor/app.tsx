@@ -1,5 +1,6 @@
 import { FolderOpen, MapPinned } from 'lucide-react';
 import { useState } from 'react';
+import { version } from '../../package.json';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Toaster } from '@/components/ui/sonner';
@@ -66,6 +67,7 @@ function App(): React.JSX.Element {
             <p className="text-muted-foreground text-sm">
               Click the map to add points, then generate the embed code.
             </p>
+            <p className="text-muted-foreground mt-1 text-xs">v{version}</p>
           </div>
         </header>
 
