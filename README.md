@@ -1,6 +1,8 @@
 # iframe-map-generator
 
-Generate an embeddable `<iframe>` with a Leaflet/OpenStreetMap map and markers from a JSON config.
+A web page for placing points on a map, each with a title and a short description, and generating an `<iframe>` embed code that shows them on a Leaflet/OpenStreetMap map.
+
+Live at <https://stefanbartos.github.io/iframe-map-generator/>.
 
 ## Prerequisites
 
@@ -18,25 +20,37 @@ bun --version
 bun install
 ```
 
+## How it works
+
+- **Editor** (`src/index.html`, `src/editor/`): React with [shadcn/ui](https://ui.shadcn.com/) and Tailwind CSS. Click the map to add a point, fill in its title and description, drag markers to move them. Work is kept in `localStorage`. **Generate** shows a live preview and the embed code.
+- **Embed page** (`src/embed.html`, `src/embed/`): plain TypeScript and Leaflet, no React. This is the page inside the iframe.
+- **The points live in the link.** They are compressed into the URL fragment: `embed.html#m=…`. Browsers never send the fragment to a server, so both pages are static files and there is no database. Each point adds roughly 150–250 characters to the embed code.
+- **Editing an existing map:** paste its link or embed code into **Edit existing map**, or open the editor with the map's fragment (`/#m=…`).
+
+Shared code (the point model, validation, URL encoding and map pin) is in `src/shared/`. shadcn/ui components are added with `bunx shadcn@latest add <component>` and live in `src/editor/components/ui/`; they are excluded from linting.
+
 ## Usage
 
-Edit `config.json`, then generate the iframe:
-
 ```sh
-bun run start
+bun run dev
 ```
 
-The result is written to `dist/iframe.html`.
+The editor runs at <http://localhost:3000/> and the embed page at `/embed.html`.
 
 ### Other scripts
 
-| Script              | Description                                                    |
-| ------------------- | -------------------------------------------------------------- |
-| `bun run dev`       | Regenerate on every file change                                |
-| `bun run typecheck` | Type-check with Bun's built-in checker (`bun check`)           |
-| `bun run lint`      | Lint with oxlint                                               |
-| `bun fmt`           | Format with Bun's built-in formatter (`--check` to only check) |
-| `bun run check`     | Format check, lint and type-check                              |
+| Script              | Description                                                                 |
+| ------------------- | --------------------------------------------------------------------------- |
+| `bun run build`     | Build both pages into `dist/` as static files                               |
+| `bun run preview`   | Serve `dist/` under `/iframe-map-generator/`, the same path as GitHub Pages |
+| `bun run typecheck` | Type-check with Bun's built-in checker (`bun check`)                        |
+| `bun run lint`      | Lint with oxlint                                                            |
+| `bun fmt`           | Format with Bun's built-in formatter (`--check` to only check)              |
+| `bun run check`     | Format check, lint and type-check                                           |
+
+## Deployment
+
+`.github/workflows/pages.yml` checks, builds and deploys `dist/` to GitHub Pages on every push to `main`. In the repository settings, **Settings → Pages → Source** must be set to **GitHub Actions**.
 
 ## License
 

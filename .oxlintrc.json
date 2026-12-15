@@ -27,7 +27,52 @@
     "typescript/explicit-function-return-type": "warn",
     "typescript/explicit-module-boundary-types": "warn",
     "typescript/prefer-readonly-parameter-types": "warn",
-    "typescript/strict-boolean-expressions": "warn"
+    "typescript/strict-boolean-expressions": "warn",
+    "oxc/no-async-await": "off",
+    "oxc/no-optional-chaining": "off",
+    "oxc/no-rest-spread-properties": "off",
+    "unicorn/no-null": "off",
+    "no-undefined": "off",
+    "no-void": [
+      "error",
+      {
+        "allowAsStatement": true
+      }
+    ],
+    "node/no-top-level-await": "off",
+    "no-duplicate-imports": [
+      "error",
+      {
+        "allowSeparateTypeImports": true
+      }
+    ]
   },
-  "ignorePatterns": ["dist/**"]
+  "ignorePatterns": ["dist/**", "src/editor/components/ui/**"],
+  "overrides": [
+    {
+      "files": ["src/editor/**/*.tsx"],
+      "rules": {
+        "max-lines-per-function": [
+          "error",
+          {
+            "max": 150,
+            "skipBlankLines": true,
+            "skipComments": true
+          }
+        ],
+        "max-statements": [
+          "error",
+          {
+            "max": 20
+          }
+        ],
+        "import/max-dependencies": [
+          "error",
+          {
+            "max": 15
+          }
+        ]
+      }
+    }
+  ]
 }

@@ -1,0 +1,30 @@
+.map-pin {
+  color: #2563eb;
+  background: none;
+  border: none;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.4));
+}
+
+.map-pin svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  fill: currentColor;
+}
+
+.map-pin--active {
+  color: #dc2626;
+}
+
+.point-popup {
+  max-inline-size: 260px;
+  font:
+    14px/1.4 system-ui,
+    sans-serif;
+}
+
+.point-popup p {
+  margin: 0.35em 0 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
