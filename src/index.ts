@@ -1,5 +1,5 @@
 import config from '../config.json' with { type: 'json' };
-import { CZ_GEO_CENTER, OUTPUT_FILENAME_PATH } from './constants.js';
+import { CZ_GEO_CENTER, LEAFLET_CSS, LEAFLET_JS, OUTPUT_FILENAME_PATH } from './constants.js';
 import { writeOutput } from './utils.js';
 
 console.log(config);
@@ -18,8 +18,8 @@ function createIframe({
       <!DOCTYPE html>
       <html>
         <head>
-          <link rel='stylesheet' href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css' />
-          <script src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'></script>
+          <link rel='stylesheet' href='${LEAFLET_CSS.url}' integrity='${LEAFLET_CSS.integrity}' crossorigin='' />
+          <script src='${LEAFLET_JS.url}' integrity='${LEAFLET_JS.integrity}' crossorigin=''></script>
           <style>
             #map { height: 100vh; width: 100%; }
           </style>
