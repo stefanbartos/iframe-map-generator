@@ -1,6 +1,6 @@
 {
   "name": "iframe-map-generator",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "description": "Web editor for placing titled points on a map and generating an embeddable Leaflet/OpenStreetMap iframe",
   "keywords": [
     "map",
