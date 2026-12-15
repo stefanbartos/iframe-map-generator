@@ -30,6 +30,8 @@ jobs:
         run: bun run lint
       - name: Typecheck
         run: bun run typecheck
+      - name: Test
+        run: bun test
 
   build:
     needs: checks

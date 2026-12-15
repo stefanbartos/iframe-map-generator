@@ -45,12 +45,13 @@ The editor runs at <http://localhost:3000/> and the embed page at `/embed.html`.
 | `bun run preview`   | Serve `dist/` under `/iframe-map-generator/`, the same path as GitHub Pages |
 | `bun run typecheck` | Type-check with Bun's built-in checker (`bun check`)                        |
 | `bun run lint`      | Lint with oxlint                                                            |
+| `bun test`          | Run the unit tests (`*.test.ts` next to the code) with Bun's test runner    |
 | `bun fmt`           | Format with Bun's built-in formatter (`--check` to only check)              |
 | `bun run check`     | Format check, lint and type-check                                           |
 
 ## Deployment
 
-`.github/workflows/pages.yml` checks, builds and deploys `dist/` to GitHub Pages on every push to `main`. In the repository settings, **Settings → Pages → Source** must be set to **GitHub Actions**.
+`.github/workflows/pages.yml` checks, tests, builds and deploys `dist/` to GitHub Pages on every push to `main`. In the repository settings, **Settings → Pages → Source** must be set to **GitHub Actions**.
 
 ## License
 
