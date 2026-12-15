@@ -11,7 +11,7 @@
   },
   "rules": {
     "capitalized-comments": "warn",
-    "func-style": "warn",
+    "func-style": ["error", "declaration", { "allowArrowFunctions": true }],
     "no-console": "warn",
     "no-magic-numbers": "warn",
     "no-ternary": "off",
