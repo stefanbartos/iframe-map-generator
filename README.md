@@ -5,10 +5,11 @@ Generate an embeddable `<iframe>` with a Leaflet/OpenStreetMap map and markers f
 ## Prerequisites
 
 - [Bun](https://bun.sh/) 1.4.5 or later — package manager, script runner and TypeScript runtime
-- [Node.js](https://nodejs.org/) 26 or later (see `.node-version`; a version manager such as [fnm](https://github.com/Schniz/fnm) is recommended)
+
+Node.js is not required: `bunfig.toml` makes `bun run` execute all scripts and tools (e.g. `tsc`) with Bun.
 
 ```sh
-bun --version && node --version
+bun --version
 ```
 
 ## Installation

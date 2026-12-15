@@ -1,0 +1,3 @@
+[run]
+# Run package scripts and bins (e.g. tsc) with Bun even if their shebang says node
+bun = true

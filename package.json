@@ -20,8 +20,7 @@
   "author": "stefan.svinciak@gmail.com",
   "type": "module",
   "engines": {
-    "bun": ">=1.4.5",
-    "node": ">=26"
+    "bun": ">=1.4.5"
   },
   "packageManager": "bun@1.4.5",
   "scripts": {
