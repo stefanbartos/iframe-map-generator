@@ -24,8 +24,8 @@
     "import/no-relative-parent-imports": "warn",
     "import/prefer-default-export": "warn",
     "node/no-sync": "warn",
-    "typescript/explicit-function-return-type": "warn",
-    "typescript/explicit-module-boundary-types": "warn",
+    "typescript/explicit-function-return-type": "error",
+    "typescript/explicit-module-boundary-types": "error",
     "typescript/prefer-readonly-parameter-types": "off",
     "typescript/strict-boolean-expressions": "warn",
     "oxc/no-async-await": "off",
@@ -49,6 +49,13 @@
   },
   "ignorePatterns": ["dist/**", "src/editor/components/ui/**"],
   "overrides": [
+    {
+      "files": ["scripts/**"],
+      "rules": {
+        "no-console": "off",
+        "import/no-nodejs-modules": "off"
+      }
+    },
     {
       "files": ["src/editor/**/*.tsx"],
       "rules": {

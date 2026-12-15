@@ -50,7 +50,7 @@ function GenerateDialog({ open, onOpenChange, points }: GenerateDialogProps): Re
     if (open) {
       void generate();
     }
-    return () => {
+    return (): void => {
       current = false;
     };
   }, [open, points]);

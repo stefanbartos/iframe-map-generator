@@ -40,7 +40,7 @@ function useMapState(): {
       setPoints(fromUrl ?? loadFromStorage());
     };
     void load();
-    return () => {
+    return (): void => {
       current = false;
     };
   }, []);
