@@ -26,13 +26,12 @@
   "scripts": {
     "start": "bun src/index.ts",
     "dev": "bun --watch src/index.ts",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "bun check --no-script",
     "lint": "oxlint",
     "check": "bun fmt --check && bun run lint && bun run typecheck"
   },
   "devDependencies": {
     "@types/bun": "^1.4.5",
-    "oxlint": "1.98.0",
-    "typescript": "6.0.3"
+    "oxlint": "1.98.0"
   }
 }
