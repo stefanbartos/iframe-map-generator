@@ -16,7 +16,7 @@
     "no-magic-numbers": "off",
     "no-ternary": "off",
     "one-var": "off",
-    "sort-imports": "warn",
+    "sort-imports": ["error", { "ignoreDeclarationSort": true }],
     "sort-keys": "warn",
     "import/group-exports": "warn",
     "import/no-named-export": "off",
