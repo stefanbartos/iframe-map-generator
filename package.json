@@ -27,14 +27,23 @@
     "start": "bun src/index.ts",
     "dev": "bun --watch src/index.ts",
     "typecheck": "tsc --noEmit",
-    "format": "biome format"
+    "lint": "oxlint && eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "bun run format:check && bun run lint && bun run typecheck"
   },
   "dependencies": {
     "leaflet": "^1.9.4"
   },
   "devDependencies": {
-    "@biomejs/biome": "^1.9.3",
+    "@eslint/js": "10.0.1",
     "@types/bun": "^1.4.5",
-    "typescript": "^5.6.3"
+    "eslint": "10.17.0",
+    "eslint-config-prettier": "10.2.0",
+    "eslint-plugin-oxlint": "1.98.0",
+    "oxlint": "1.98.0",
+    "prettier": "3.10.3",
+    "typescript": "^5.6.3",
+    "typescript-eslint": "8.76.0"
   }
 }
