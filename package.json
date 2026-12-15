@@ -1,7 +1,6 @@
 {
   "name": "iframe-map-generator",
   "version": "0.0.0",
-  "private": true,
   "description": "Generate an embeddable iframe with a Leaflet/OpenStreetMap map and markers from a JSON config",
   "keywords": [
     "map",
