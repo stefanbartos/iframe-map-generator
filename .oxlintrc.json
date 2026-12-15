@@ -1,12 +1,33 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["typescript", "unicorn", "oxc", "import"],
+  "plugins": ["typescript", "unicorn", "oxc", "import", "promise", "node"],
   "categories": {
     "correctness": "error",
-    "suspicious": "warn"
+    "suspicious": "error",
+    "perf": "error",
+    "pedantic": "error",
+    "style": "error",
+    "restriction": "error"
   },
   "rules": {
-    "no-unused-vars": "error"
+    "capitalized-comments": "warn",
+    "func-style": "warn",
+    "no-console": "warn",
+    "no-magic-numbers": "warn",
+    "no-ternary": "warn",
+    "one-var": "warn",
+    "sort-imports": "warn",
+    "sort-keys": "warn",
+    "import/group-exports": "warn",
+    "import/no-named-export": "warn",
+    "import/no-nodejs-modules": "warn",
+    "import/no-relative-parent-imports": "warn",
+    "import/prefer-default-export": "warn",
+    "node/no-sync": "warn",
+    "typescript/explicit-function-return-type": "warn",
+    "typescript/explicit-module-boundary-types": "warn",
+    "typescript/prefer-readonly-parameter-types": "warn",
+    "typescript/strict-boolean-expressions": "warn"
   },
   "ignorePatterns": ["dist/**"]
 }
