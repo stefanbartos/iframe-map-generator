@@ -15,8 +15,14 @@ shown in an iframe. See README.md for setup, scripts and deployment.
 
 ## Before committing
 
-Run `bun run check` (format check, lint, typecheck); CI runs the same on every PR. There are no tests
-yet.
+Run `bun run check` (format check, lint, typecheck) and `bun test`; CI runs the same on every PR.
+
+## Tests
+
+- `bun:test` unit tests next to the code (`points.test.ts` beside `points.ts`), importing from
+  `bun:test`; no oxlint test plugin.
+- Only pure logic is covered (`src/shared/`, `src/editor/embed-code.ts`); there is no DOM, so no
+  React or Leaflet tests.
 
 ## Architecture
 

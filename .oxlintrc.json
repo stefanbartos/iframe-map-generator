@@ -60,8 +60,7 @@
       "files": ["**/*.test.ts"],
       "rules": {
         "max-lines-per-function": "off",
-        "max-nested-calls": "off",
-        "no-magic-numbers": "off"
+        "max-nested-calls": "off"
       }
     },
     {
