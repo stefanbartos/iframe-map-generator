@@ -15,7 +15,7 @@
     "type": "git",
     "url": "git+https://github.com/stefanbartos/iframe-map-generator.git"
   },
-  "license": "ISC",
+  "license": "MIT",
   "author": "Stefan Bartos <stefan.svinciak@gmail.com>",
   "type": "module",
   "engines": {
