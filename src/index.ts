@@ -8,7 +8,11 @@ function createIframe({
   markersScript,
   center = CZ_GEO_CENTER,
   zoom = 6,
-}: { markersScript: string; center?: [number, number]; zoom?: number }) {
+}: {
+  markersScript: string;
+  center?: [number, number];
+  zoom?: number;
+}) {
   return `
     <iframe srcdoc="
       <!DOCTYPE html>
