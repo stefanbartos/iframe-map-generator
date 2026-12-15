@@ -13,7 +13,7 @@
     "capitalized-comments": "warn",
     "func-style": ["error", "declaration", { "allowArrowFunctions": true }],
     "no-console": "warn",
-    "no-magic-numbers": "warn",
+    "no-magic-numbers": "off",
     "no-ternary": "off",
     "one-var": "off",
     "sort-imports": "warn",
